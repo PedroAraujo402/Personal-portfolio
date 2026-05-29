@@ -1,0 +1,63 @@
+---
+import { SITE } from "../config";
+
+const ano = new Date().getFullYear();
+---
+
+<!-- CTA final -->
+<section class="relative overflow-hidden py-20 md:py-24">
+  <div class="glow left-1/2 bottom-0 h-72 w-[44rem] -translate-x-1/2 bg-[--color-brand]/15"></div>
+  <div class="container-x relative z-10 text-center">
+    <h2 class="mx-auto max-w-3xl text-balance text-3xl font-extrabold tracking-tight sm:text-4xl lg:text-5xl">
+      Pronto para ter um site que
+      <span class="text-gradient">vende</span>
+      e uma operação que
+      <span class="text-gradient">funciona sozinha?</span>
+    </h2>
+    <p class="mx-auto mt-5 max-w-xl text-lg text-[--color-ink-soft]">
+      Me chame agora no WhatsApp. A primeira conversa e o orçamento são sem
+      compromisso — vamos descobrir juntos a melhor solução para o seu negócio.
+    </p>
+    <a
+      href={SITE.whatsapp}
+      target="_blank"
+      rel="noopener"
+      class="mt-8 inline-flex items-center justify-center gap-2.5 rounded-full bg-[--color-brand] px-8 py-4 text-lg font-bold text-[--color-base] shadow-lg shadow-[--color-brand]/20 transition hover:bg-[--color-brand-strong] hover:shadow-xl hover:shadow-[--color-brand]/30"
+    >
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M19.05 4.91A9.82 9.82 0 0 0 12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.91-7.02ZM12.05 20.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.25-8.23 2.2 0 4.27.86 5.83 2.42a8.18 8.18 0 0 1 2.41 5.82c0 4.54-3.7 8.23-8.24 8.23Z"/></svg>
+      Fale Comigo no WhatsApp
+    </a>
+  </div>
+</section>
+
+<!-- Rodape -->
+<footer class="border-t border-[--color-border] bg-[--color-surface]">
+  <div class="container-x flex flex-col items-center justify-between gap-6 py-10 sm:flex-row">
+    <div class="flex items-center gap-2 font-extrabold tracking-tight">
+      <span class="grid h-8 w-8 place-items-center rounded-lg bg-gradient-to-br from-[--color-accent] to-[--color-accent-2] text-[--color-base]">P</span>
+      <span>{SITE.nome}</span>
+    </div>
+
+    <nav class="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm text-[--color-ink-soft]">
+      <a href="#solucoes" class="transition hover:text-[--color-ink]">Soluções</a>
+      <a href="#velocidade" class="transition hover:text-[--color-ink]">Velocidade</a>
+      <a href="#portfolio" class="transition hover:text-[--color-ink]">Portfólio</a>
+      <a href="#faq" class="transition hover:text-[--color-ink]">Dúvidas</a>
+    </nav>
+
+    <a
+      href={SITE.whatsapp}
+      target="_blank"
+      rel="noopener"
+      class="text-sm font-semibold text-[--color-brand] transition hover:text-[--color-brand-strong]"
+    >
+      {SITE.whatsappNumeroExibicao}
+    </a>
+  </div>
+  <div class="border-t border-[--color-border]/60">
+    <p class="container-x py-5 text-center text-xs text-[--color-ink-mute]">
+      © {ano} {SITE.nome} — Desenvolvimento Web, Automações e Inteligência Artificial.
+      Feito com performance máxima.
+    </p>
+  </div>
+</footer>

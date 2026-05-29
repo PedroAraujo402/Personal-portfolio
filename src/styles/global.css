@@ -1,0 +1,88 @@
+@import "tailwindcss";
+@import "@fontsource-variable/inter";
+
+/* ============================================================
+   DESIGN SYSTEM - Pedro Augusto
+   Tema: dark profissional, alto contraste, foco em conversao.
+   Verde (WhatsApp/CTA) = acao.  Ciano->Indigo = tecnologia.
+   ============================================================ */
+@theme {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+
+  /* Fundo e superficies */
+  --color-base: #07080d;
+  --color-surface: #0e1018;
+  --color-surface-2: #151826;
+  --color-border: #232838;
+
+  /* Texto */
+  --color-ink: #f4f6fb;
+  --color-ink-soft: #aab1c5;
+  --color-ink-mute: #6b7283;
+
+  /* Marca / CTA (verde acao) */
+  --color-brand: #25d366;
+  --color-brand-strong: #1eb455;
+  --color-brand-soft: #0f2a1c;
+
+  /* Acento tech (gradiente) */
+  --color-accent: #38bdf8;
+  --color-accent-2: #818cf8;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--color-base);
+  color-scheme: dark;
+}
+
+body {
+  background-color: var(--color-base);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Respeita usuarios que preferem menos movimento */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Utilitarios de marca reutilizaveis */
+@utility text-gradient {
+  background-image: linear-gradient(
+    100deg,
+    var(--color-accent),
+    var(--color-accent-2)
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility container-x {
+  width: 100%;
+  max-width: 76rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+
+/* Brilho ambiente reutilizavel (decorativo, sem custo de layout) */
+@utility glow {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(90px);
+  opacity: 0.5;
+  pointer-events: none;
+  z-index: 0;
+}

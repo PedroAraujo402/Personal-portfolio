@@ -1,0 +1,83 @@
+---
+const metricas = [
+  {
+    valor: "100%",
+    titulo: "Sites 100% Otimizados",
+    texto: "Código limpo e leve, nota máxima de performance e prontos para o Google.",
+    icone: "gauge",
+  },
+  {
+    valor: "24/7",
+    titulo: "Atendimento Automatizado",
+    texto: "Sua empresa responde clientes e captura leads mesmo enquanto você dorme.",
+    icone: "clock",
+  },
+  {
+    valor: "1:1",
+    titulo: "Suporte Direto com o Desenvolvedor",
+    texto: "Você fala comigo, sem intermediários, sem fila de atendimento de agência.",
+    icone: "chat",
+  },
+];
+
+const icones: Record<string, string> = {
+  gauge: "M12 14a2 2 0 1 0 0-4 2 2 0 0 0 0 4Zm0-8a8 8 0 0 0-8 8h2m12 0h2a8 8 0 0 0-8-8Zm1.4 6.6 3-3",
+  clock: "M12 7v5l3 2m6-2a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z",
+  chat: "M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z",
+};
+---
+
+<section id="velocidade" class="relative overflow-hidden py-20 md:py-28">
+  <div class="glow left-1/2 top-0 h-72 w-[40rem] -translate-x-1/2 bg-[--color-accent]/15"></div>
+
+  <div class="container-x relative z-10">
+    <div class="grid items-center gap-12 lg:grid-cols-2">
+      <div>
+        <p class="text-sm font-semibold uppercase tracking-widest text-[--color-accent]">
+          Processo Inteligente e Entrega Acelerada
+        </p>
+        <h2 class="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">
+          O que agências demoram
+          <span class="text-gradient">semanas</span>
+          para entregar, eu coloco no ar em
+          <span class="text-gradient">dias</span>.
+        </h2>
+        <p class="mt-5 text-lg leading-relaxed text-[--color-ink-soft]">
+          Utilizo as ferramentas mais avançadas de engenharia de software e IA para
+          programar com precisão e rapidez. O resultado é entregue com performance
+          máxima, código limpo e sem travar — sem você esperar meses por um site.
+        </p>
+
+        <ul class="mt-7 space-y-3">
+          <li class="flex items-center gap-3 text-[--color-ink-soft]">
+            <span class="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-[--color-brand-soft] text-[--color-brand]">⚡</span>
+            Tecnologia de ponta = entrega rápida e preço justo
+          </li>
+          <li class="flex items-center gap-3 text-[--color-ink-soft]">
+            <span class="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-[--color-brand-soft] text-[--color-brand]">🎯</span>
+            Performance máxima desde o primeiro dia no ar
+          </li>
+          <li class="flex items-center gap-3 text-[--color-ink-soft]">
+            <span class="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-[--color-brand-soft] text-[--color-brand]">🔒</span>
+            Código limpo, seguro e fácil de manter
+          </li>
+        </ul>
+      </div>
+
+      <div class="grid gap-4 sm:grid-cols-3 lg:grid-cols-1 xl:grid-cols-3">
+        {
+          metricas.map((m) => (
+            <div class="rounded-2xl border border-[--color-border] bg-[--color-surface] p-6 text-center sm:text-left">
+              <span class="mb-4 inline-grid h-11 w-11 place-items-center rounded-xl bg-gradient-to-br from-[--color-accent]/20 to-[--color-accent-2]/20 text-[--color-accent]">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d={icones[m.icone]} /></svg>
+              </span>
+              <p class="text-3xl font-extrabold text-gradient">{m.valor}</p>
+              <p class="mt-1 font-bold text-[--color-ink]">{m.titulo}</p>
+              <p class="mt-1.5 text-sm text-[--color-ink-mute]">{m.texto}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>

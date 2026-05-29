@@ -1,0 +1,11 @@
+---
+// Barrinha decorativa do "mockup" de PageSpeed.
+const { label } = Astro.props;
+---
+
+<div class="flex items-center gap-2">
+  <span class="h-2 w-24 overflow-hidden rounded-full bg-[--color-base]">
+    <span class="block h-full w-full bg-gradient-to-r from-[--color-accent] to-[--color-brand]"></span>
+  </span>
+  <span class="text-xs text-[--color-ink-mute]">{label}</span>
+</div>

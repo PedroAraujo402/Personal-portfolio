@@ -1,0 +1,70 @@
+---
+import { SITE } from "../config";
+
+const perguntas = [
+  {
+    q: "O meu site vai funcionar bem no celular?",
+    a: "Perfeitamente. Todos os sites que eu entrego são 100% responsivos: se adaptam e abrem rápido em qualquer tela — celular, tablet ou computador. Como a maior parte dos seus clientes acessa pelo celular, eu construo pensando primeiro no mobile, com carregamento instantâneo mesmo em conexões mais lentas.",
+  },
+  {
+    q: "Como uma automação com IA em Python pode ajudar minha empresa a vender mais?",
+    a: "Eu conecto o seu site ou seus canais às APIs de Inteligência Artificial (OpenAI e Claude) usando Python. Na prática, isso cria um atendente que responde dúvidas dos clientes na hora, 24 horas por dia, qualifica os leads que chegam e encaminha só as oportunidades reais para você. Você para de perder vendas por demora no atendimento e a sua equipe foca no que importa.",
+  },
+  {
+    q: "Qual é o prazo de entrega?",
+    a: "Bem mais rápido do que uma agência tradicional. Por usar ferramentas modernas de engenharia e IA, entrego landing pages em poucos dias. Sistemas e automações dependem da complexidade, mas eu sempre passo um prazo claro e realista logo no orçamento — sem aquela espera de meses.",
+  },
+  {
+    q: "Como funciona o suporte depois do site ir ao ar?",
+    a: "Você fala direto comigo, sem intermediários nem fila de atendimento. Depois da entrega, eu acompanho a publicação, faço os ajustes necessários e fico disponível para dúvidas e melhorias. Suporte próximo e humano é parte do meu trabalho.",
+  },
+];
+---
+
+<section id="faq" class="py-20 md:py-28">
+  <div class="container-x">
+    <div class="grid gap-12 lg:grid-cols-12">
+      <div class="lg:col-span-4">
+        <p class="text-sm font-semibold uppercase tracking-widest text-[--color-accent]">
+          Confiança & Garantias
+        </p>
+        <h2 class="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">
+          Ficou com alguma
+          <span class="text-gradient">dúvida?</span>
+        </h2>
+        <p class="mt-4 text-[--color-ink-soft]">
+          Reuni as perguntas que mais escuto. Se a sua não estiver aqui,
+          é só me chamar no WhatsApp — eu respondo pessoalmente.
+        </p>
+        <a
+          href={SITE.whatsapp}
+          target="_blank"
+          rel="noopener"
+          class="mt-6 inline-flex items-center gap-2 rounded-full border border-[--color-border] px-5 py-3 text-sm font-bold text-[--color-ink] transition hover:border-[--color-brand] hover:text-[--color-brand]"
+        >
+          Tirar dúvida no WhatsApp
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </div>
+
+      <div class="space-y-3 lg:col-span-8">
+        {
+          perguntas.map((p, i) => (
+            <details
+              class="group rounded-2xl border border-[--color-border] bg-[--color-surface] px-6 transition open:border-[--color-ink-mute]"
+              open={i === 0}
+            >
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-4 py-5 text-lg font-semibold text-[--color-ink] [&::-webkit-details-marker]:hidden">
+                {p.q}
+                <span class="grid h-7 w-7 shrink-0 place-items-center rounded-full border border-[--color-border] text-[--color-ink-soft] transition group-open:rotate-45 group-open:border-[--color-brand] group-open:text-[--color-brand]">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+                </span>
+              </summary>
+              <p class="pb-6 pr-8 leading-relaxed text-[--color-ink-soft]">{p.a}</p>
+            </details>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>
